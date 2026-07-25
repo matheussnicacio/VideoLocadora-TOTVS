@@ -1,0 +1,294 @@
+ADD TABLE "Cidades"
+  AREA "Schema Area"
+  DUMP-NAME "cidades"
+
+ADD FIELD "CodCidade" OF "Cidades" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Código"
+  POSITION 2
+  MAX-WIDTH 4
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "NomCidade" OF "Cidades" AS character 
+  FORMAT "x(30)"
+  INITIAL ""
+  LABEL "Cidade"
+  POSITION 3
+  MAX-WIDTH 30
+  ORDER 20
+  MANDATORY
+
+ADD FIELD "CodUF" OF "Cidades" AS character 
+  FORMAT "x(2)"
+  INITIAL ""
+  LABEL "UF"
+  POSITION 4
+  MAX-WIDTH 2
+  ORDER 30
+  MANDATORY
+
+ADD INDEX "codigo" ON "Cidades" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "CodCidade" ASCENDING 
+
+ADD TABLE "Filmes"
+  AREA "Schema Area"
+  DUMP-NAME "filmes"
+
+ADD FIELD "CodFilme" OF "Filmes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Código"
+  POSITION 2
+  MAX-WIDTH 4
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "NomFilme" OF "Filmes" AS character 
+  FORMAT "x(60)"
+  INITIAL ""
+  LABEL "Filme"
+  POSITION 3
+  MAX-WIDTH 60
+  ORDER 20
+  MANDATORY
+
+ADD FIELD "DesSinopse" OF "Filmes" AS character 
+  FORMAT "x(200)"
+  INITIAL ""
+  LABEL "Sinopse"
+  POSITION 4
+  MAX-WIDTH 200
+  ORDER 30
+  MANDATORY
+
+ADD FIELD "ValFilme" OF "Filmes" AS decimal 
+  FORMAT ">>>>>>>9.99"
+  DECIMALS 2
+  INITIAL "0"
+  LABEL "Valor"
+  POSITION 5
+  MAX-WIDTH 17
+  ORDER 40
+  MANDATORY
+
+ADD FIELD "CodGenero" OF "Filmes" AS character 
+  FORMAT "x(20)"
+  INITIAL ""
+  LABEL "Genero"
+  POSITION 6
+  MAX-WIDTH 20
+  ORDER 50
+  MANDATORY
+
+ADD INDEX "codigo" ON "Filmes" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "CodFilme" ASCENDING 
+
+ADD TABLE "Clientes"
+  AREA "Schema Area"
+  DUMP-NAME "clientes"
+
+ADD FIELD "CodCliente" OF "Clientes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Código"
+  POSITION 2
+  MAX-WIDTH 4
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "NomCliente" OF "Clientes" AS character 
+  FORMAT "x(30)"
+  INITIAL ""
+  LABEL "Nome"
+  POSITION 3
+  MAX-WIDTH 30
+  ORDER 20
+  MANDATORY
+
+ADD FIELD "CodEndereco" OF "Clientes" AS character 
+  FORMAT "x(50)"
+  INITIAL ""
+  LABEL "Endereço"
+  POSITION 4
+  MAX-WIDTH 50
+  ORDER 30
+
+ADD FIELD "CodCidade" OF "Clientes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Cidade"
+  POSITION 5
+  MAX-WIDTH 4
+  ORDER 40
+  MANDATORY
+
+ADD FIELD "Observacao" OF "Clientes" AS character 
+  FORMAT "x(60)"
+  INITIAL ""
+  LABEL "Observação"
+  POSITION 6
+  MAX-WIDTH 60
+  ORDER 50
+
+ADD INDEX "codigo" ON "Clientes" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "CodCliente" ASCENDING 
+
+ADD TABLE "Alugueis"
+  AREA "Schema Area"
+  DUMP-NAME "alugueis"
+
+ADD FIELD "CodAluguel" OF "Alugueis" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Aluguel"
+  POSITION 2
+  MAX-WIDTH 4
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "CodCliente" OF "Alugueis" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Cliente"
+  POSITION 3
+  MAX-WIDTH 4
+  ORDER 20
+  MANDATORY
+
+ADD FIELD "DatAluguel" OF "Alugueis" AS date 
+  FORMAT "99/99/9999"
+  LABEL "Data"
+  POSITION 4
+  MAX-WIDTH 4
+  ORDER 30
+  MANDATORY
+
+ADD FIELD "ValAluguel" OF "Alugueis" AS decimal 
+  FORMAT ">>>>>>>9.99"
+  DECIMALS 2
+  INITIAL "0"
+  LABEL "Total"
+  POSITION 5
+  MAX-WIDTH 17
+  ORDER 40
+  MANDATORY
+
+ADD FIELD "Observacao" OF "Alugueis" AS character 
+  FORMAT "x(60)"
+  INITIAL ""
+  LABEL "Observação"
+  POSITION 6
+  MAX-WIDTH 60
+  ORDER 50
+
+ADD INDEX "cliente" ON "Alugueis" 
+  AREA "Schema Area"
+  INDEX-FIELD "CodCliente" ASCENDING 
+
+ADD INDEX "codigo" ON "Alugueis" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "CodAluguel" ASCENDING 
+
+ADD INDEX "data" ON "Alugueis" 
+  AREA "Schema Area"
+  INDEX-FIELD "DatAluguel" ASCENDING 
+
+ADD TABLE "Aluguel_filmes"
+  AREA "Schema Area"
+  DUMP-NAME "aluguel_filmes"
+
+ADD FIELD "CodAluguel" OF "Aluguel_filmes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Aluguel"
+  POSITION 2
+  MAX-WIDTH 4
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "CodItem" OF "Aluguel_filmes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Item"
+  POSITION 3
+  MAX-WIDTH 4
+  ORDER 20
+  MANDATORY
+
+ADD FIELD "CodFilme" OF "Aluguel_filmes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Produto"
+  POSITION 4
+  MAX-WIDTH 4
+  ORDER 30
+  MANDATORY
+
+ADD FIELD "NumQuantidade" OF "Aluguel_filmes" AS integer 
+  FORMAT ">>>>9"
+  INITIAL "0"
+  LABEL "Quantidade"
+  POSITION 5
+  MAX-WIDTH 4
+  ORDER 40
+  MANDATORY
+
+ADD FIELD "ValTotal" OF "Aluguel_filmes" AS decimal 
+  FORMAT ">>>>>>>9.99"
+  DECIMALS 2
+  INITIAL "0"
+  LABEL "Valor Total"
+  POSITION 6
+  MAX-WIDTH 17
+  ORDER 50
+  MANDATORY
+
+ADD INDEX "codigo" ON "Aluguel_filmes" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "CodAluguel" ASCENDING 
+  INDEX-FIELD "CodItem" ASCENDING 
+
+ADD INDEX "filme" ON "Aluguel_filmes" 
+  AREA "Schema Area"
+  INDEX-FIELD "CodFilme" ASCENDING 
+
+ADD SEQUENCE "seqCidade"
+  INITIAL 0
+  INCREMENT 1
+  CYCLE-ON-LIMIT yes
+
+ADD SEQUENCE "seqCliente"
+  INITIAL 0
+  INCREMENT 1
+  CYCLE-ON-LIMIT yes
+
+ADD SEQUENCE "seqAluguel"
+  INITIAL 0
+  INCREMENT 1
+  CYCLE-ON-LIMIT yes
+
+ADD SEQUENCE "seqFilme"
+  INITIAL 0
+  INCREMENT 1
+  CYCLE-ON-LIMIT yes
+
+.
+PSC
+cpstream=1252
+.
+

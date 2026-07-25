@@ -61,7 +61,7 @@ videolocadora/
 
 ## Tecnologias
 - Progress OpenEdge ABL
-- Banco de dados Progress OpenEdge (Sports2000-style, estrutura própria `videoloc.db`)
+- Banco de dados Progress OpenEdge (Estrutura própria `videoloc.db`)
 
 ## Origem
 Projeto desenvolvido como trabalho final do Bootcamp/Treinamento Progress OpenEdge Básico (TOTVS), a partir das especificações fornecidas, com funcionalidades adicionais de exportação implementadas para enriquecer o sistema.
